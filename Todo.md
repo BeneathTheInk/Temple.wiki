@@ -1,0 +1,6 @@
+- [ ] Add decorators
+- [ ] Write documentation
+- [ ] Comment source code and use Docco
+- [ ] Integrate with SauceLabs (https://saucelabs.com)
+- [ ] Create front-facing website
+- [ ] Lots of examples!
