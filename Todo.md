@@ -1,4 +1,5 @@
 - [ ] Add decorators
+- [ ] Add partials & components
 - [ ] Write documentation
 - [ ] Comment source code and use Docco
 - [ ] Integrate with SauceLabs (https://saucelabs.com)
