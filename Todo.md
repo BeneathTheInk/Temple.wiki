@@ -1,7 +1,8 @@
 - [ ] Add decorators
 - [ ] Add partials & components
+- [ ] Add CSS bindings
 - [ ] Write documentation
-- [ ] Comment source code and use Docco
+- [ ] Comment source code and use Docco (?)
 - [ ] Integrate with SauceLabs (https://saucelabs.com)
 - [ ] Create front-facing website
 - [ ] Lots of examples!
