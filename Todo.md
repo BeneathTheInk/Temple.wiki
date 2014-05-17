@@ -1,4 +1,4 @@
-- [x] Add decorators
+- [x] ~~Add decorators~~
 - [ ] Add partials & components
 - [ ] Add CSS bindings
 - [ ] Write documentation
