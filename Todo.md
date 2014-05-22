@@ -6,3 +6,4 @@
 - [ ] Integrate with SauceLabs (https://saucelabs.com)
 - [ ] Create front-facing website
 - [ ] Lots of examples!
+- [ ] Add bower and component support
