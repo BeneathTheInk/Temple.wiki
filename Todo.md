@@ -7,3 +7,4 @@
 - [ ] Create front-facing website
 - [ ] Lots of examples!
 - [ ] Add bower and component support
+- [ ] TodoMVC example
