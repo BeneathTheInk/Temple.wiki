@@ -1,10 +1,8 @@
 - [x] ~~Add decorators~~
 - [x] ~~Add partials & components~~
-- [ ] Add CSS bindings
-- [ ] Comment source code and use Docco (?)
 - [ ] Integrate with SauceLabs (https://saucelabs.com)
 - [ ] Write documentation
-- [ ] Create front-facing website
+- [x] ~~Create front-facing website~~
 - [ ] Lots of examples!
-- [ ] Add bower and component support
-- [ ] TodoMVC example
+- [ ] Add bower and component support (http://bower.io/) (https://github.com/component/component)
+- [ ] TodoMVC example (http://todomvc.com/)
