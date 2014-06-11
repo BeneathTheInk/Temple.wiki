@@ -1,9 +1,9 @@
 - [x] ~~Add decorators~~
-- [ ] Add partials & components
+- [x] ~~Add partials & components~~
 - [ ] Add CSS bindings
-- [ ] Write documentation
 - [ ] Comment source code and use Docco (?)
 - [ ] Integrate with SauceLabs (https://saucelabs.com)
+- [ ] Write documentation
 - [ ] Create front-facing website
 - [ ] Lots of examples!
 - [ ] Add bower and component support
