@@ -5,5 +5,5 @@
 - [x] ~~Create front-facing website~~
 - [ ] Add bower and component support (http://bower.io/) (https://github.com/component/component)
 - [ ] TodoMVC example (http://todomvc.com/)
-- [ ] Two-Way Data Binding Example (http://n12v.com/2-way-data-binding)
+- [x] ~~Two-Way Data Binding Example (http://n12v.com/2-way-data-binding)~~
 - [ ] Lots of examples!
