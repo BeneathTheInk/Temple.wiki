@@ -1,7 +1,0 @@
-- **Binks** <http://codepen.io/tyler-johnson/full/DIgio>
-- **List** <http://codepen.io/tyler-johnson/full/rmFdz>
-- **Clock** <http://codepen.io/tyler-johnson/full/ALgrb>
-- **Color Wheel** <http://codepen.io/tyler-johnson/full/iFHdy>
-- **Two-Way Form Binding** <http://codepen.io/tyler-johnson/full/lrvxk>
-- **Googly Eyes** <http://codepen.io/tyler-johnson/full/KwiHa>
-- **Animate Easing Functions** <http://codepen.io/tyler-johnson/full/mgxBn>
