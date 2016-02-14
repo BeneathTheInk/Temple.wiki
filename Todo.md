@@ -1,9 +1,0 @@
-- [x] ~~Add decorators~~
-- [x] ~~Add partials & components~~
-- [ ] Integrate with SauceLabs (https://saucelabs.com)
-- [ ] Write documentation
-- [x] ~~Create front-facing website~~
-- [x] ~~Add bower and component support (http://bower.io/) (https://github.com/component/component)~~
-- [ ] TodoMVC example (http://todomvc.com/)
-- [x] ~~Two-Way Data Binding Example (http://n12v.com/2-way-data-binding)~~
-- [ ] Lots of examples!
