@@ -11,3 +11,4 @@
 - [ ] include resolve/transform api
 - [ ] script/style transform api
 - [ ] text editor syntax highlighting grammars
+- [ ] figure out testing
