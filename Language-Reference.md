@@ -1,18 +1,99 @@
 > This reference is structured so that it can be read from top to bottom. Later sections use ideas and syntax previously introduced. Familiarity with JavaScript, HTML, and CSS is assumed.
 
-First the basics: The Temple language has an HTML-like syntax, allowing several web languages to be included together. Javascript, CSS, and HTML templates can all be written in the same file, meaning that Temple files can be complete browser applications. The Temple compiler will bundle all of your Temple files together into a single JavaScript file, making it easy to distribute and consume.
+First the basics: The Temple language has an HTML-like syntax that is very easy to learn and understand. JavaScript, CSS, and HTML can all be written in the same file, meaning that Temple files can be complete browser applications. The Temple compiler will bundle all of your Temple files together into a single JavaScript file, making it easy to distribute and consume.
 
 Temple files are structured by specific root HTML nodes, detailed below. If the Temple compiler encounters anything in the root that is not one of these nodes, it will fail to parse.
 
 ## Scripts
 
-## Styles
+Script tags allow arbitrary JavaScript to be executed inline. This code will run immediately when the file is loaded in the browser.
+
+```html
+<script>
+  console.log("This is JavaScript!");
+</script>
+```
+
+Remote script tags can also be loaded. These scripts do not execute immediately, and instead will run after the scripts have been downloaded.
+
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.6.1/lodash.js"></script>
+```
 
 ## Templates
 
+Templates define blocks of dynamic DOM to be rendered. They are written in mostly HTML with some dynamic expressions that takes a bit of inspiration from [Nunjucks](https://mozilla.github.io/nunjucks/). It is designed to give a solid foundation for interface scaffolding without getting too much in the way, both visually and programmatically. This guide details the specifics of the language itself, but touches on other aspects of Temple, such as [the template API](#), [scope and context](#), and [reactivity](#).
+
+Use the `<template>` tag to create a Template. Give it a unique name to easily identify it later.
+
+```html
+<template name="best-template-ever">
+  This is a Template!
+</template>
+```
+
+You can define as many templates as you'd like in the root of the file.
+
+```html
+<template name="first-template">
+  My first template.
+</template>
+
+<template name="second-template">
+  My second template.
+</template>
+
+<template name="third-template">
+  My third template.
+</template>
+```
+
+Scripts can get access to the template object via the global variable `Template`. The template will be attached to this object via its name. For more details on what can be done with the object, see the [template API docs](#).
+
+```html
+<template name="best-template-ever">
+  This is a Template!
+</template>
+
+<script>
+  Template["best-template-ever"].paint("body");
+</script>
+```
+
 ### Basic HTML
 
-### Interpolators and Basic JS Expressions
+Templates are mostly comprised of normal HTML. These get translated directly into DOM nodes, attributes and all.
+
+```html
+<template name="deep-html">
+  <main id="content">
+    <div class="page-header">
+      <h1 id="deep-yo">Deep Yo</h1>
+    </div>
+  </main>
+</template>
+```
+
+Unlike standard HTML however, all elements must have a closing tag or be self closing. The below example is taken from the [Bootstrap docs](http://v4-alpha.getbootstrap.com/components/forms/#stacked). Notice that even the `<input>` tags have closing slashes.
+
+```html
+<template name="bs-demo-inputs-stacked">
+  <div class="c-inputs-stacked">
+    <label class="c-input c-radio">
+      <input id="radioStacked1" name="radio-stacked" type="radio" />
+      <span class="c-indicator"></span>
+      Toggle this custom radio
+    </label>
+    <label class="c-input c-radio">
+      <input id="radioStacked2" name="radio-stacked" type="radio" />
+      <span class="c-indicator"></span>
+      Or toggle this other custom radio
+    </label>
+  </div>
+</template>
+```
+
+### Interpolators and Basic Template Expressions
 
 ### Dynamic HTML Attributes
 
@@ -20,8 +101,10 @@ Temple files are structured by specific root HTML nodes, detailed below. If the 
 
 ### Scope Modification (With, Set)
 
-### Render Other Templates
+### Rendering Templates in Templates
 
-## Include Other Temple Files
+## Styles
+
+## Includes
 
 ## Comments
