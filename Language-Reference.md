@@ -170,11 +170,7 @@ Several values can be passed through by separating the expressions with commas. 
 
 If there is no decorator declared with the attribute name, the value will be set either as an attribute or property on the element. This is determined through the value type as documented in the [Incremental DOM docs](http://google.github.io/incremental-dom/#rendering-dom/attributes-and-properties).
 
-### Conditional Sections (If, Each)
-
-Templates have special section tags to allow for more complex logic. Templates can selectively add and remove DOM nodes based on expression values by wrapping elements in `{% if %}` and `{% each %}`.
-
-#### If Section
+### Conditional Sections
 
 Wrap nodes in `{% if %}` and `{% endif %}` to selectively show HTML depending on the result of the passed expression. Use an `{% else %}` section to show alternative HTML when the expression evaluates to `false`.
 
@@ -203,7 +199,50 @@ Additional `{% else if %}` statements are also allowed. The first expression to 
 </template>
 ```
 
-### Scope Modification (With, Set)
+### Each Sections
+
+To repeat HTML for all items in a list, wrap nodes in `{% each %}` and `{% endeach %}` tags. You can iterate over anything with a ES5 compatible `.forEach()` method, which includes `Temple.List` values. Otherwise lodash's [`forEach`](https://lodash.com/docs#forEach) method is used on the value, which means plain JavaScript objects can be iterated as well.
+
+```html
+<template class="chalkboard">
+  {% each bart_punishment %}
+    I WILL NOT WASTE CHALK
+  {% endeach %}
+</template>
+
+<script>
+  Template.chalkboard.paint("body", {
+    bart_punishment: Array.fill(new Array(100), true)
+  });
+</script>
+```
+
+Precede the `{% each %}` expression with a variable name and `in` to access the value at each iteration. `{% each %}` sections will render their contents in a new scope.
+
+```html
+<template class="bookshelf">
+  {% each book in books %}
+    <img src="{{ book.cover }}" class="cover" />   
+    <span class="title">{{ book.title }}</span>
+  {% endeach %}
+</template>
+```
+
+The index or key of the value is also accessible by comma separating two variables in the expression.
+
+```html
+<template class="todolist">
+  <ol>
+    {% each index, todo in todos %}
+      <li>{{ todo }} <a href="#" on-click={"remove-todo", todos, index}>remove</a></li>
+    {% endeach %}
+  </ol>
+</template>
+```
+
+### With Section
+
+### Set Section
 
 ### Rendering Templates in Templates
 
