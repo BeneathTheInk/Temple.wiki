@@ -132,6 +132,44 @@ The parsing of these expressions is handled by [jsep](https://github.com/soney/j
 
 ### Dynamic HTML Attributes
 
+As stated above, HTML attributes are always interpreted as strings. Sometimes this is not ideal, especially when using [decorators](#) or [actions](#), so there is an alternative syntax to declaring attributes. To pass values in directly as they are, use braces instead of quotes around the attribute value.
+
+```html
+<template name="event-magic">
+  <a href="#" onclick={magicOnClickHandler}></a>
+</template>
+
+<script>
+  Template.hello.paint("body", {
+    magicOnClickHandler: function(e) {
+      e.preventDefault();
+      alert("Magic!");
+    }
+  });
+</script>
+```
+
+Several values can be passed through by separating the expressions with commas. These will become individual arguments for decorators.
+
+```html
+<template name="magical-event-magic" use="actions">
+  <a href="#" on-click={"magic-click", magicCount}></a>
+</template>
+
+<script>
+  Template.hello.actions("magic-click", function(e, count) {
+    e.original.preventDefault();
+    alert(count + "x the Magic!");
+  });
+
+  Template.hello.paint("body", {
+    magicCount: 10
+  });
+</script>
+```
+
+If there is no decorator declared with the attribute name, the value will be set either as an attribute or property on the element. This is determined through the value type as documented in the [Incremental DOM docs](http://google.github.io/incremental-dom/#rendering-dom/attributes-and-properties).
+
 ### Conditional Sections (If, Each)
 
 ### Scope Modification (With, Set)
