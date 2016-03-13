@@ -176,7 +176,7 @@ Templates have special section tags to allow for more complex logic. Templates c
 
 #### If Section
 
-Wrap nodes in `{% if %}` and `{% endif %}` to selectively show DOM nodes depending on the result of the passed expression. Use an `{% else %}` section to show alternative template nodes when the expression doesn't pass.
+Wrap nodes in `{% if %}` and `{% endif %}` to selectively show HTML depending on the result of the passed expression. Use an `{% else %}` section to show alternative HTML when the expression evaluates to `false`.
 
 ```html
 <template name="user-profile">
@@ -189,7 +189,7 @@ Wrap nodes in `{% if %}` and `{% endif %}` to selectively show DOM nodes dependi
 </template>
 ```
 
-Additional `{% else if %}` statements are also allowed. The first expression to return `true` is used, the rest are skipped.
+Additional `{% else if %}` statements are also allowed. The first expression to evaluate to `true` is used, the rest are skipped.
 
 ```html
 <template name="media-preview">
