@@ -93,7 +93,7 @@ Unlike standard HTML however, all elements must have a closing tag or be self cl
 </template>
 ```
 
-### Interpolators and Basic Template Expressions
+### Interpolators and Expressions
 
 You can print information through DOM text nodes using interpolators. The variables used inside of interpolators are resolved using [scope](#).
 
