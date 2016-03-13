@@ -128,7 +128,7 @@ Interpolator expressions are very dynamic and accept a subset of JavaScript expr
 </template>
 ```
 
-The parsing of these expressions is handled by [jsep](https://github.com/soney/jsep). Check out those docs for everything that is possible with expressions.
+The parsing of these expressions is handled by [jsep](http://jsep.from.so/). Check out those docs for everything that is possible with expressions.
 
 ### Dynamic HTML Attributes
 
