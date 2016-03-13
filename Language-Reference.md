@@ -172,6 +172,37 @@ If there is no decorator declared with the attribute name, the value will be set
 
 ### Conditional Sections (If, Each)
 
+Templates have special section tags to allow for more complex logic. Templates can selectively add and remove DOM nodes based on expression values by wrapping elements in `{% if %}` and `{% each %}`.
+
+#### If Section
+
+Wrap nodes in `{% if %}` and `{% endif %}` to selectively show DOM nodes depending on the result of the passed expression. Use an `{% else %}` section to show alternative template nodes when the expression doesn't pass.
+
+```html
+<template name="user-profile">
+  {% if user %}
+    <span class="name">{{ user.name }}</span>
+    <a href="mailto:{{ user.email }}" class="email">{{ user.email }}</div>
+  {% else %}
+    Not signed in.
+  {% endif %}
+</template>
+```
+
+Additional `{% else if %}` statements are also allowed. The first expression to return `true` is used, the rest are skipped.
+
+```html
+<template name="media-preview">
+  {% if media.type === "image" %}
+    <img src="{{ media.url }}" />
+  {% else if media.type === "video" %}
+    <video src="{{ media.url }}"></video>
+  {% else if media.type === "audio" %}
+    <audio src="{{ media.url }}"></audio>
+  {% endif %}
+</template>
+```
+
 ### Scope Modification (With, Set)
 
 ### Rendering Templates in Templates
