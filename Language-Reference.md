@@ -112,7 +112,7 @@ You can print information through DOM text nodes using interpolators. The variab
 Interpolators can also be used in HTML attributes.
 
 ```html
-<template name="list-item">
+<template name="boring-list-item">
   <div class="list-item {{ activeClass }}"></div>
 </template>
 ```
@@ -140,7 +140,7 @@ As stated above, HTML attributes are always interpreted as strings. Sometimes th
 </template>
 
 <script>
-  Template.hello.paint("body", {
+  Template["event-magic"].paint("body", {
     magicOnClickHandler: function(e) {
       e.preventDefault();
       alert("Magic!");
@@ -157,12 +157,12 @@ Several values can be passed through by separating the expressions with commas. 
 </template>
 
 <script>
-  Template.hello.actions("magic-click", function(e, count) {
+  Template["magical-event-magic"].actions("magic-click", function(e, count) {
     e.original.preventDefault();
     alert(count + "x the Magic!");
   });
 
-  Template.hello.paint("body", {
+  Template["magical-event-magic"].paint("body", {
     magicCount: 10
   });
 </script>
