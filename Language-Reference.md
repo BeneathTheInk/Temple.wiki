@@ -212,7 +212,7 @@ To repeat HTML for all items in a list, wrap nodes in `{% each %}` and `{% endea
 
 <script>
   Template.chalkboard.paint("body", {
-    bart_punishment: Array.fill(new Array(100), true)
+    bart_punishment: new Array(100).fill(true)
   });
 </script>
 ```
