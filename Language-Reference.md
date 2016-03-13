@@ -201,7 +201,7 @@ Additional `{% else if %}` statements are also allowed. The first expression to 
 
 ### Each Sections
 
-To repeat HTML for all items in a list, wrap nodes in `{% each %}` and `{% endeach %}` tags. You can iterate over anything with a ES5 compatible `.forEach()` method, which includes [`Temple.List`}(#) values. Otherwise lodash's [`forEach()`](https://lodash.com/docs#forEach) method is used on the value, which means plain JavaScript objects can be iterated as well.
+To repeat HTML for all items in a list, wrap nodes in `{% each %}` and `{% endeach %}` tags. You can iterate over anything with a ES5 compatible `.forEach()` method, which includes [`Temple.List`](#) values. Otherwise lodash's [`forEach()`](https://lodash.com/docs#forEach) method is used on the value, which means plain JavaScript objects can be iterated as well.
 
 ```html
 <template class="chalkboard">
