@@ -109,6 +109,14 @@ You can print information through DOM text nodes using interpolators. The variab
 </script>
 ```
 
+Interpolators can also be used in HTML attributes.
+
+```html
+<template name="list-item">
+  <div class="list-item {{ activeClass }}"></div>
+</template>
+```
+
 Interpolator expressions are very dynamic and accept a subset of JavaScript expressions. Essentially anything that can be done on a single line of JS can be done in an interpolator.
 
 ```html
@@ -120,7 +128,7 @@ Interpolator expressions are very dynamic and accept a subset of JavaScript expr
 </template>
 ```
 
-The parsing of these expressions is handled by [jsep](https://github.com/soney/jsep). Check out those docs for everything that can be done.
+The parsing of these expressions is handled by [jsep](https://github.com/soney/jsep). Check out those docs for everything that is possible with expressions.
 
 ### Dynamic HTML Attributes
 
