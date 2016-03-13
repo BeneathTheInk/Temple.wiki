@@ -95,6 +95,33 @@ Unlike standard HTML however, all elements must have a closing tag or be self cl
 
 ### Interpolators and Basic Template Expressions
 
+You can print information through DOM text nodes using interpolators. The variables used inside of interpolators are resolved using [scope](#).
+
+```html
+<template name="hello">
+  Hello {{ name }}!
+</template>
+
+<script>
+  Template.hello.paint("body", {
+    name: "World"
+  });
+</script>
+```
+
+Interpolator expressions are very dynamic and accept a subset of JavaScript expressions. Essentially anything that can be done on a single line of JS can be done in an interpolator.
+
+```html
+<template name="fancy-expressions">
+  Here is some maths: {{ (65 + a) / 0.345 }}
+  And some string concatenation: {{ 'A fluffy' + " bunny" }}
+  Define arrays: {{ [ 1, "two", three ] }}
+  Even ternary operators: {{ true ? "always prints" : "ignored forever" }}
+</template>
+```
+
+The parsing of these expressions is handled by [jsep](https://github.com/soney/jsep). Check out those docs for everything that can be done.
+
 ### Dynamic HTML Attributes
 
 ### Conditional Sections (If, Each)
