@@ -256,7 +256,17 @@ A new template scope can be created from an expression value by wrapping HTML in
   {% endwith %}
 </template>
 ```
+
 ### Set Section
+
+Occasionally an expression needs to be reused many times through out a template. Use the `{% set %}` tag to create locally scoped variables.
+
+```html
+<template name="user-email-link">
+  {% set email = user.getEmailAddress() %}
+  <a href="mailto:{{ email }}">{{ email }}</a>
+</template>
+```
 
 ### Rendering Templates in Templates
 
