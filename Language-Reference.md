@@ -175,12 +175,12 @@ If there is no decorator declared with the attribute name, the value will be set
 Wrap nodes in `{% if %}` and `{% endif %}` to selectively show HTML depending on the result of the passed expression. Use an `{% else %}` section to show alternative HTML when the expression evaluates to `false`.
 
 ```html
-<template name="user-profile">
+<template name="user-navbar">
   {% if user %}
-    <span class="name">{{ user.name }}</span>
-    <a href="mailto:{{ user.email }}" class="email">{{ user.email }}</div>
+    Signed in as {{ user.name }}
+    <a href="/signout">Sign Out</div>
   {% else %}
-    Not signed in.
+    <a href="/signin">Sign In</div>
   {% endif %}
 </template>
 ```
@@ -242,6 +242,20 @@ The index or key of the value is also accessible by comma separating two variabl
 
 ### With Section
 
+A new template scope can be created from an expression value by wrapping HTML in `{% with %}` and `{% endwith %}` tags. Own properties of the value are accessible directly as variables and the value itself is set as the template `this` context.
+
+```html
+<template name="user-profile">
+  {% with currentUser() %}
+    <div class="user-profile">
+      <img src="{{ profile_pic }}" class="profile-picture" />
+      <span class="name">{{ name }}</span>
+      <a href="mailto:{{ email }}" class="email">{{ email }}</a>
+      <a href="#" on-click={"edit-profile",this}>Edit Profile</a>
+    </div>
+  {% endwith %}
+</template>
+```
 ### Set Section
 
 ### Rendering Templates in Templates
